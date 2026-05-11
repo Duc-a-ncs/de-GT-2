@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bài Kiểm Tra - Đề Số 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        /* Hide scrollbar for cleaner look on mobile but keep functionality */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Custom radio button styles via Tailwind peers */
+        .option-label { transition: all 0.2s ease-in-out; }
+        .correct-ans { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #166534 !important; }
+        .wrong-ans { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased pb-20">
+
+    <!-- Header Section -->
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-3xl mx-auto px-4 py-4">
+            <h1 class="text-2xl font-bold text-center mb-1">ĐỀ SỐ 2</h1>
+            <p class="text-center text-blue-100 text-sm">Bài Kiểm Tra Trắc Nghiệm (15 Câu)</p>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-6">
+        
+        <!-- Student Info Form -->
+        <div class="bg-white rounded-xl shadow-sm p-5 mb-6 border border-gray-100">
+            <h2 class="text-lg font-semibold mb-4 text-gray-700 border-b pb-2">Thông tin học sinh</h2>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-600 mb-1">Họ và tên học sinh:</label>
+                    <input type="text" id="studentName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Nhập họ và tên...">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Trường:</label>
+                        <input type="text" id="schoolName" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Tên trường...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Lớp:</label>
+                        <input type="text" id="className" class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Tên lớp...">
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 p-3 bg-yellow-50 text-yellow-800 rounded-lg text-sm">
+                <strong>Lưu ý:</strong> Hãy chọn 01 phương án đúng nhất cho mỗi câu hỏi dưới đây.
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="space-y-6">
+            <!-- Questions will be injected here via JS -->
+        </div>
+
+        <!-- Action Button -->
+        <div class="mt-8 text-center">
+            <button id="submitBtn" onclick="submitQuiz()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-full shadow-lg transform transition active:scale-95 text-lg w-full sm:w-auto">
+                NỘP BÀI CHẤM ĐIỂM
+            </button>
+            <button id="retryBtn" onclick="resetQuiz()" class="hidden bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-10 rounded-full shadow-lg transform transition active:scale-95 text-lg w-full sm:w-auto mt-4 sm:mt-0 sm:ml-4">
+                LÀM LẠI BÀI
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Custom Modal for Notifications & Results -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black bg-opacity-50 transition-opacity">
+        <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm transform scale-95 transition-transform" id="modalContent">
+            <div id="modalIcon" class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 mb-4">
+                <!-- Icon injected via JS -->
+            </div>
+            <h3 id="modalTitle" class="text-xl font-bold text-center text-gray-900 mb-2">Thông báo</h3>
+            <p id="modalMessage" class="text-center text-gray-600 mb-6">Nội dung thông báo.</p>
+            <button onclick="closeModal()" class="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition active:scale-95">
+                Đóng
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure for Questions (ĐỀ SỐ 2)
+        const questions = [
+            {
+                id: 1,
+                text: "Khi điều khiển xe cơ giới, người lái xe phải bật đèn tín hiệu báo rẽ trong các trường hợp nào sau đây?",
+                options: [
+                    "Khi cho xe chạy thẳng.",
+                    "Trước khi thay đổi làn đường.",
+                    "Sau khi thay đổi làn đường."
+                ],
+                answer: 1 // Đáp án 2
+            },
+            {
+                id: 2,
+                text: "Trên đường đang xảy ra ùn tắc những hành vi nào sau đây là thiếu văn hóa khi tham gia giao thông?",
+                options: [
+                    "Bấm còi liên tục thúc giục các phương tiện phía trước nhường đường.",
+                    "Đi lên vỉa hè, tận dụng mọi khoảng trống để nhanh chóng thoát khỏi nơi ùn tắc.",
+                    "Lấn sang trái đường cố gắng vượt lên xe khác.",
+                    "Tất cả các ý nêu trên."
+                ],
+                answer: 3 // Đáp án 4
+            },
+            {
+                id: 3,
+                text: "Theo Nghị định 168/2024/NĐ-CP, điều khiển xe gắn máy, xe máy điện có tốc độ vượt từ 05 đến dưới 10 km/h sẽ bị xử phạt ở mức nào ?",
+                options: [
+                    "400.000 - 500.000 đồng",
+                    "500.000 - 900.000 đồng.",
+                    "400.000 - 600.000 đồng",
+                    "500.000 - 900.000 đồng."
+                ],
+                answer: 0 // Đáp án 1 (Theo dự thảo/nghị định chuẩn)
+            },
+            {
+                id: 4,
+                text: "Tại đường ngang, cầu chung đường sắt, khi có hiệu lệnh của nhân viên gác chắn, đèn đỏ sáng nhấp nháy, chuông kêu, chắn đường bộ đang dịch chuyển hoặc đã đóng, người tham gia giao thông đường bộ phải làm gì?",
+                options: [
+                    "Dừng lại về bên phải đường của mình, trước vạch dừng xe.",
+                    "Dừng lại.",
+                    "Dừng lại trước vạch dừng."
+                ],
+                answer: 0 // Đáp án 1
+            },
+            {
+                id: 5,
+                text: "Tại nơi đường giao nhau, người lái xe đang đi trên đường không ưu tiên phải nhường đường như thế nào là đúng quy tắc giao thông?",
+                options: [
+                    "Nhường đường cho xe đi ở bên phải mình tới.",
+                    "Nhường đường cho xe đi ở bên trái mình tới.",
+                    "Nhường đường cho xe đi trên đường ưu tiên từ bất kỳ hướng nào tới."
+                ],
+                answer: 2 // Đáp án 3
+            },
+            {
+                id: 6,
+                text: "Người ngồi trên xe mô tô 2 bánh, xe gắn máy phải đội mũ bảo hiểm có cài quai đúng quy cách khi nào?",
+                options: [
+                    "Khi tham gia giao thông đường bộ.",
+                    "Chỉ khi đi trên đường chuyên dùng; đường cao tốc.",
+                    "Khi tham gia giao thông trên đường tỉnh lộ hoặc quốc lộ."
+                ],
+                answer: 0 // Đáp án 1
+            },
+            {
+                id: 7,
+                text: "Người đủ 16 tuổi được điều khiển các loại xe nào dưới đây?",
+                options: [
+                    "Xe mô tô 2 bánh có dung tích xi-lanh từ 50 cm3 trở lên.",
+                    "Xe gắn máy có dung tích xi-lanh không lớn hơn 50 cm3.",
+                    "Xe ô tô tải dưới 3,5 tấn; xe chở người đến 9 chỗ ngồi.",
+                    "Tất cả các ý nêu trên."
+                ],
+                answer: 1 // Đáp án 2
+            },
+            {
+                id: 8,
+                text: "Người lái xe không được vượt xe khác trong các trường hợp nào dưới đây?",
+                options: [
+                    "Trên cầu hẹp có một làn đường.",
+                    "Xe bị vượt giảm tốc độ và nhường đường.",
+                    "Trong hầm đường bộ.",
+                    "Cả ý 1 và ý 3."
+                ],
+                answer: 3 // Đáp án 4
+            },
+            {
+                id: 9,
+                text: "Biển nào xe quay đầu không bị cấm?",
+                image: "9.png",
+                options: [
+                    "Biển 1.",
+                    "Biển 2.",
+                    "Cả 2 biển."
+                ],
+                answer: 2 // Đáp án 3 (Cả 2 biển đều không cấm quay đầu)
+            },
+            {
+                id: 10,
+                text: "Khi gặp vạch kẻ đường nào các xe được phép đè vạch?",
+                image: "10.png",
+                options: [
+                    "Vạch 1.",
+                    "Vạch 2.",
+                    "Vạch 3.",
+                    "Vạch 1 và vạch 3."
+                ],
+                answer: 3 // Đáp án 4 (Vạch đứt nét 1 và 3)
+            },
+            {
+                id: 11,
+                text: "Vạch dưới đây có ý nghĩa gì?",
+                image: "11.png",
+                options: [
+                    "Vị trí dừng, đỗ xe của các phương tiện giao thông công cộng trên đường.",
+                    "Báo cho người điều khiển được dừng phương tiện trong phạm vi phần mặt đường có bố trí vạch để tránh ùn tắc giao thông.",
+                    "Dùng để xác định vị trí giữa các phương tiện trên đường."
+                ],
+                answer: 0 // Đáp án 1
+            },
+            {
+                id: 12,
+                text: "Trong trường hợp này xe nào đỗ vi phạm quy tắc giao thông?",
+                image: "12.png",
+                options: [
+                    "Xe tải.",
+                    "Xe con và mô tô.",
+                    "Cả ba xe.",
+                    "Xe ô tô con và xe tải."
+                ],
+                answer: 0 // Đáp án 1 (Biển cấm đỗ có biển phụ xe tải)
+            },
+            {
+                id: 13,
+                text: "Xe nào đỗ vi phạm quy tắc giao thông?",
+                image: "13.png",
+                options: [
+                    "Cả hai xe.",
+                    "Không xe nào vi phạm.",
+                    "Chỉ xe mô tô vi phạm.",
+                    "Chỉ xe tải vi phạm."
+                ],
+                answer: 0 // Đáp án 1 (Biển cấm dừng cấm đỗ có biển phụ mũi tên 2 chiều trước và sau biển)
+            },
+            {
+                id: 14,
+                text: "Trường hợp này xe nào được quyền đi trước?",
+                image: "14.png",
+                options: [
+                    "Xe ô tô con.",
+                    "Xe mô tô."
+                ],
+                answer: 0 // Đáp án 1 (Mô tô gặp biển STOP)
+            },
+            {
+                id: 15,
+                text: "Theo tín hiệu đèn của xe cơ giới, xe nào vi phạm quy tắc giao thông?",
+                image: "15.png",
+                options: [
+                    "Xe mô tô.",
+                    "Xe ô tô con.",
+                    "Không xe nào vi phạm.",
+                    "Cả hai xe."
+                ],
+                answer: 3 // Đáp án 4 (Biển hiệu lệnh chỉ hướng đi thẳng phải theo, nhưng cả 2 xe đều xi nhan rẽ)
+            }
+        ];
+
+        let hasSubmitted = false;
+
+        // Render Questions to DOM
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = ''; // Clear container
+
+            questions.forEach((q, qIndex) => {
+                // SVG Placeholder if image fails to load
+                const fallbackImg = `data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%25%22 height=%22200%22 viewBox=%220 0 100 200%22 preserveAspectRatio=%22none%22%3E%3Crect fill=%22%23f1f5f9%22 width=%22100%25%22 height=%22100%25%22 rx=%228%22/%3E%3Ctext fill=%22%2364748b%22 x=%2250%25%22 y=%2250%25%22 font-family=%22sans-serif%22 font-size=%2214%22 text-anchor=%22middle%22 dy=%220.3em%22%3E%5BChưa chèn ảnh: ${q.image}%5D%3C/text%3E%3C/svg%3E`;
+
+                const questionHTML = `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" id="questionBox_${qIndex}">
+                        <div class="bg-blue-50 px-5 py-4 border-b border-blue-100">
+                            <h3 class="font-bold text-blue-800 text-lg">Câu ${q.id}:</h3>
+                            <p class="text-gray-800 mt-1 font-medium leading-relaxed">${q.text}</p>
+                        </div>
+                        
+                        ${q.image ? `
+                        <div class="p-4 bg-gray-50 flex justify-center border-b border-gray-100">
+                            <img src="${q.image}" alt="Hình minh họa câu ${q.id}" 
+                                 class="max-w-full h-auto rounded-lg shadow-sm border border-gray-200" 
+                                 style="max-height: 250px; object-fit: contain;"
+                                 onerror="this.onerror=null; this.src='${fallbackImg}';">
+                        </div>` : ''}
+
+                        <div class="p-5 space-y-3">
+                            ${q.options.map((opt, optIndex) => `
+                                <div class="relative">
+                                    <input type="radio" id="q${qIndex}_o${optIndex}" name="q${qIndex}" value="${optIndex}" class="peer sr-only">
+                                    <label for="q${qIndex}_o${optIndex}" id="label_q${qIndex}_o${optIndex}" 
+                                        class="option-label block w-full p-4 border-2 border-gray-200 rounded-xl cursor-pointer peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 text-gray-700">
+                                        <div class="flex items-start">
+                                            <div class="flex-shrink-0 w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center mr-3 mt-0.5 peer-checked:border-blue-500 peer-checked:bg-blue-500">
+                                                <div class="w-3 h-3 rounded-full bg-blue-500 opacity-0 peer-checked:opacity-100"></div>
+                                            </div>
+                                            <span class="flex-1">${optIndex + 1}. ${opt}</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += questionHTML;
+            });
+        }
+
+        // Handle Submission
+        function submitQuiz() {
+            if (hasSubmitted) return;
+
+            let score = 0;
+            let unAnswered = 0;
+
+            // Check if all questions are answered
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                if (!selected) unAnswered++;
+            });
+
+            if (unAnswered > 0) {
+                showModal(
+                    "Chưa hoàn thành!", 
+                    `Bạn còn <b>${unAnswered}</b> câu hỏi chưa chọn đáp án. Vui lòng kiểm tra lại trước khi nộp bài.`, 
+                    "warning"
+                );
+                return;
+            }
+
+            // Grading process
+            questions.forEach((q, index) => {
+                const selectedInput = document.querySelector(`input[name="q${index}"]:checked`);
+                const selectedValue = parseInt(selectedInput.value);
+                const correctValue = q.answer;
+
+                // Disable all inputs
+                const allInputs = document.querySelectorAll(`input[name="q${index}"]`);
+                allInputs.forEach(input => input.disabled = true);
+
+                // Highlight answers
+                if (selectedValue === correctValue) {
+                    score++;
+                    document.getElementById(`label_q${index}_o${selectedValue}`).classList.add('correct-ans');
+                } else {
+                    document.getElementById(`label_q${index}_o${selectedValue}`).classList.add('wrong-ans');
+                    // Show correct answer
+                    document.getElementById(`label_q${index}_o${correctValue}`).classList.add('correct-ans');
+                }
+            });
+
+            hasSubmitted = true;
+            document.getElementById('submitBtn').classList.add('hidden');
+            document.getElementById('retryBtn').classList.remove('hidden');
+
+            const name = document.getElementById('studentName').value || "Học sinh";
+            
+            let message = `Tuyệt vời, <b>${name}</b>!<br>Bạn đã trả lời đúng <b>${score}/${questions.length}</b> câu hỏi.`;
+            let type = score >= 12 ? "success" : (score >= 8 ? "warning" : "error");
+            
+            showModal("Kết Quả Làm Bài", message, type);
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            hasSubmitted = false;
+            document.getElementById('submitBtn').classList.remove('hidden');
+            document.getElementById('retryBtn').classList.add('hidden');
+            renderQuiz();
+            window.scrollTo(0, 0);
+        }
+
+        // Custom Modal Logic
+        function showModal(title, message, type) {
+            const modal = document.getElementById('customModal');
+            const modalContent = document.getElementById('modalContent');
+            const titleEl = document.getElementById('modalTitle');
+            const messageEl = document.getElementById('modalMessage');
+            const iconEl = document.getElementById('modalIcon');
+
+            titleEl.innerHTML = title;
+            messageEl.innerHTML = message;
+
+            // Set icon based on type
+            if (type === 'success') {
+                iconEl.className = "mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-4 text-green-600";
+                iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`;
+            } else if (type === 'warning') {
+                iconEl.className = "mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-yellow-100 mb-4 text-yellow-600";
+                iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>`;
+            } else {
+                iconEl.className = "mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-100 mb-4 text-red-600";
+                iconEl.innerHTML = `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>`;
+            }
+
+            modal.classList.remove('hidden');
+            // Small delay to trigger CSS transition
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            const modalContent = document.getElementById('modalContent');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        // Initialize quiz on load
+        window.onload = renderQuiz;
+
+    </script>
+</body>
+</html>
